@@ -11,14 +11,14 @@ reserved for the few things that genuinely need it.
   <source media="(prefers-color-scheme: light)" srcset="./.github/assets/hero-light.webp" />
   <img
     src="./.github/assets/hero-light.webp"
-    alt="Portfolio hero: navigation with a theme picker, a greeting, the name, a tagline and two call-to-action buttons"
+    alt="Portfolio hero: navigation with a CV button and theme picker, a greeting, the name, a tagline and three call-to-action buttons"
   />
 </picture>
 
 ## Features
 
 - **Static by default** — the HTML is generated at build time. No client framework, no hydration;
-  scripts only handle the theme switch, the scroll reveals and copy-to-clipboard.
+  scripts only handle the theme switch, active nav tracking, scroll reveals and copy-to-clipboard.
 - **Eleven themes, plus System** — code-editor palettes (Dracula, Nord, Monokai, Tokyo Night,
   Catppuccin, One Dark, GitHub Light, Solarized Light, …) with a crossfade on switch and a
   pre-paint script, so the correct theme is applied before the first frame.
@@ -28,6 +28,8 @@ reserved for the few things that genuinely need it.
   cancelled under `prefers-reduced-motion`.
 - **Projects straight from GitHub** — public repositories fetched at build time and rendered as
   plain HTML cards, with committed fallback data so the build never fails on a bad API response.
+- **Integrated CV** — linked from both the navbar and hero section, served as a static PDF kept in
+  sync with [`zaheen4/resume`](https://github.com/zaheen4/resume).
 - **Accessible** — keyboard operable throughout, `:focus-visible` rings, ARIA-wired widgets,
   labelled sections.
 - **SEO** — Open Graph and Twitter cards with image alt text, canonical URL, JSON-LD and a
@@ -53,8 +55,8 @@ src/
 ├── layouts/      # Layout.astro — head, meta tags, theme bootstrap
 ├── pages/        # index.astro and 404.astro
 └── styles/       # index.css — theme palettes, animations, reduced-motion rules
-public/           # og-image, profile video and poster, robots.txt
-.github/          # CI and deploy workflows, README screenshots
+public/           # CV PDF, og-image, profile video and poster, robots.txt
+.github/          # CI, deploy and Dependabot config, README screenshots
 ```
 
 ## Getting started
@@ -129,5 +131,10 @@ The choice is stored in `localStorage` under `theme`; the value `system` defers 
   job is a required status check on `main`.
 - **`deploy.yml`** runs on pushes to `main` (and on demand): builds and publishes `dist/` to
   GitHub Pages.
+- **`dependabot.yml`** opens grouped minor/patch npm and GitHub Actions updates on the 1st and 15th
+  of each month.
+- **CV sync** — `public/Mir_Zaheen_Waseet_CV.pdf` is pushed to `main` automatically by
+  [`zaheen4/resume`](https://github.com/zaheen4/resume), so update the CV upstream rather than
+  editing the PDF here.
 
 Nothing is server-rendered, so there is no runtime to operate.
