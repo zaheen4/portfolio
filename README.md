@@ -1,133 +1,141 @@
+<div align="center">
+
 # Mir Zaheen Waseet — Portfolio
 
-Personal portfolio site. Every section is static HTML rendered at build time; JavaScript is
-reserved for the few things that genuinely need it.
+_Building tools that automate the boring stuff._
 
-**Live:** <https://zaheen4.github.io/portfolio> ·
-[![Deploy](https://github.com/zaheen4/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/zaheen4/portfolio/actions/workflows/deploy.yml)
+Static-first personal portfolio built with Astro 7 — zero client-side framework hydration, with lightweight scripts reserved strictly for progressive enhancements.
+
+[![Live Site](https://img.shields.io/badge/Live-zaheen4.github.io%2Fportfolio-6366f1?style=flat-square)](https://zaheen4.github.io/portfolio/)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/zaheen4/portfolio/deploy.yml?branch=main&style=flat-square&label=Deploy)](https://github.com/zaheen4/portfolio/actions/workflows/deploy.yml)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+
+<br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/hero-dark.webp" />
   <source media="(prefers-color-scheme: light)" srcset="./.github/assets/hero-light.webp" />
   <img
     src="./.github/assets/hero-light.webp"
-    alt="Portfolio hero: navigation with a theme picker, a greeting, the name, a tagline and two call-to-action buttons"
+    alt="Portfolio hero showing the glassmorphic navbar with CV button and theme picker, greeting, gradient name header, scramble tagline, and three call-to-action buttons"
   />
 </picture>
 
-## Features
+</div>
 
-- **Static by default** — the HTML is generated at build time. No client framework, no hydration;
-  scripts only handle the theme switch, the scroll reveals and copy-to-clipboard.
-- **Eleven themes, plus System** — code-editor palettes (Dracula, Nord, Monokai, Tokyo Night,
-  Catppuccin, One Dark, GitHub Light, Solarized Light, …) with a crossfade on switch and a
-  pre-paint script, so the correct theme is applied before the first frame.
-- **Visible without JavaScript** — reveals are decoration layered on top of content that is
-  already in the document, so the page still reads if scripts never run.
-- **Motion as an enhancement** — anime.js letter reveals, mask sweeps and floating chips, all
-  cancelled under `prefers-reduced-motion`.
-- **Projects straight from GitHub** — public repositories fetched at build time and rendered as
-  plain HTML cards, with committed fallback data so the build never fails on a bad API response.
-- **Accessible** — keyboard operable throughout, `:focus-visible` rings, ARIA-wired widgets,
-  labelled sections.
-- **SEO** — Open Graph and Twitter cards with image alt text, canonical URL, JSON-LD and a
-  sitemap generated at build time.
-- **Responsive** — phone through widescreen, with a collapsible nav.
+---
 
-## Tech stack
+## Highlights
 
-| Layer     | Used                                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------------------- |
-| Framework | [Astro](https://astro.build) — static output, no client framework                                       |
-| Styling   | [Tailwind CSS](https://tailwindcss.com) v4 via its Vite plugin, plus CSS custom properties for theming  |
-| Icons     | [astro-icon](https://github.com/natemoo-re/astro-icon) — Lucide and Simple Icons, inlined at build time |
-| Animation | [anime.js](https://animejs.com)                                                                         |
-| Tooling   | ESLint, Prettier, GitHub Actions                                                                        |
+- **Zero-hydration static output** — Every section compiles to plain HTML at build time with inlined SVGs (`astro-icon`) and no client UI framework. Targeted scripts handle only theme switching, gliding scroll-spy navigation, motion, and clipboard copy.
+- **11 editor themes + System** — Instant pre-paint theme bootstrap (zero flash on load), `150ms` crossfade transitions, `localStorage` persistence, and live `<meta name="theme-color">` sync.
+- **Build-time GitHub projects** — Fetches curated non-forked repositories from the GitHub REST API during build and falls back to a committed JSON snapshot if offline or rate-limited.
+- **Automated CV pipeline** — Static PDF served at `/portfolio/Mir_Zaheen_Waseet_CV.pdf`, linked from both the hero and navbar, and synced automatically from [`zaheen4/resume`](https://github.com/zaheen4/resume).
+- **Resilient motion & accessibility** — `anime.js` v4 text scramble, stagger reveals, and smooth anchor scrolling automatically disable under `prefers-reduced-motion: reduce`; `<noscript>` rules keep all content visible without JavaScript; the theme picker implements a full ARIA `listbox` (`↑`/`↓`, `Home`/`End`, `Esc`).
+- **Performance & SEO** — Async Google Fonts (`Inter`), dual-format WebM/MP4 looping profile avatar with poster frame, `rAF`-throttled parallax, Open Graph / Twitter cards, JSON-LD `Person` schema, `robots.txt`, and build-time XML sitemap.
 
-## Project structure
+## Themes
 
+The theme switcher supports **System Default** (tracks `prefers-color-scheme` between Warm Dark and Warm Light) alongside 11 code-editor palettes:
+
+| Mode          | Palettes                                                                         |
+| ------------- | -------------------------------------------------------------------------------- |
+| **Dark (7)**  | Warm Dark · Dracula · Nord · Monokai · Tokyo Night · Catppuccin Mocha · One Dark |
+| **Light (4)** | Warm Light · GitHub Light · Solarized Light · Catppuccin Latte                   |
+
+## Tech Stack
+
+| Layer        | Technology                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| Framework    | [Astro](https://astro.build) 7 (`output: 'static'`, Vite 8)                                                 |
+| Styling      | [Tailwind CSS](https://tailwindcss.com) v4 (`@tailwindcss/vite`) + CSS custom properties                    |
+| Animation    | [anime.js](https://animejs.com) v4 (`animate`, `stagger`, `scrambleText`)                                   |
+| Icons        | [astro-icon](https://github.com/natemoo-re/astro-icon) (Lucide & Simple Icons, build-time inlined)          |
+| SEO          | [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) + JSON-LD + Open Graph |
+| Quality & CI | ESLint 10, Prettier 3, Dependabot, GitHub Actions → GitHub Pages                                            |
+
+## Project Structure
+
+```text
+.
+├── .github/
+│   ├── assets/          # Dark/light hero screenshots for this README
+│   ├── workflows/       # PR CI (lint, format, build) & GitHub Pages deploy
+│   └── dependabot.yml   # Biweekly grouped npm & Actions dependency updates
+├── public/
+│   ├── media/           # Looping profile avatar (WebM, MP4, poster JPG)
+│   ├── Mir_Zaheen_Waseet_CV.pdf
+│   ├── og-image.{png,svg}
+│   └── robots.txt
+└── src/
+    ├── components/      # Hero, Navbar, About, Skills, Projects, Contact, ThemePicker, etc.
+    ├── data/            # projects-fallback.json (offline/rate-limit snapshot)
+    ├── layouts/         # Layout.astro (SEO, JSON-LD, pre-paint theme script, reveal observer)
+    ├── pages/           # index.astro & 404.astro
+    └── styles/          # index.css (Tailwind v4 theme tokens, 11 palettes, animations)
 ```
-src/
-├── components/   # One per page section, plus the theme picker, nav and back-to-top
-├── data/         # Committed GitHub fallback used by the Projects section
-├── layouts/      # Layout.astro — head, meta tags, theme bootstrap
-├── pages/        # index.astro and 404.astro
-└── styles/       # index.css — theme palettes, animations, reduced-motion rules
-public/           # og-image, profile video and poster, robots.txt
-.github/          # CI and deploy workflows, README screenshots
-```
 
-## Getting started
+## Getting Started
 
-Requires Node **22.22.0** or newer and npm **9.6.5** or newer — the minimums Astro 7 enforces.
+Requires **Node.js `>=22.22.0`** and **npm `>=9.6.5`** (Astro 7 minimums; CI runs Node 24).
 
 ```bash
+git clone https://github.com/zaheen4/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-Then open <http://localhost:4321/portfolio/>.
+Open [`http://localhost:4321/portfolio/`](http://localhost:4321/portfolio/) in your browser.
 
-| Script                 | What it does                                  |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Dev server with hot reload                    |
-| `npm run build`        | Build the static site into `dist/`            |
-| `npm run preview`      | Serve the built `dist/` locally               |
-| `npm run lint`         | Run ESLint                                    |
-| `npm run format`       | Run Prettier, writing changes                 |
-| `npm run format:check` | Run Prettier without writing — what CI checks |
+| Command                | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| `npm run dev`          | Start local Astro dev server with hot reload                  |
+| `npm run build`        | Build static output into `dist/`                              |
+| `npm run preview`      | Preview the production `dist/` bundle locally                 |
+| `npm run lint`         | Run ESLint across `.js` and `.astro` files                    |
+| `npm run format`       | Format codebase with Prettier                                 |
+| `npm run format:check` | Check Prettier formatting without modifying files (run in CI) |
 
-## Projects data
+## Architecture Notes
 
-The Projects section is built from the GitHub API at build time. Pass a token to stay clear of the
-anonymous rate limit:
+### Projects Data
+
+`src/components/Projects.astro` queries the GitHub API at build time and selects non-forked repositories matching the `FEATURED` array in order (`academic-routine`, `mediflow-platform`, `vocab-vault`, `routine-to-gsheet`). To avoid anonymous API rate limits locally, pass a token:
 
 ```bash
-GITHUB_TOKEN=ghp_… npm run build
+GITHUB_TOKEN=ghp_your_token npm run build
 ```
 
-Which repositories appear, and in what order, is the `FEATURED` list at the top of
-`src/components/Projects.astro`; only non-forked repositories are considered. If the request fails
-— no token, rate limited, building offline — the build falls back to the snapshot in
-`src/data/projects-fallback.json` rather than failing. So a build **without** a token ships
-whatever is in that snapshot, which can be stale. Both workflows pass a token, so the deployed site
-uses live data.
+If `GITHUB_TOKEN` is omitted, rate-limited, or offline, the build falls back cleanly to `src/data/projects-fallback.json` so builds never fail. Both GitHub Actions workflows inject `secrets.GITHUB_TOKEN` automatically.
 
-## Theming
+### Adding a Theme
 
-A theme is a `[data-theme='…']` block in `src/styles/index.css` that sets `color-scheme` and a
-handful of custom properties:
+Every theme lives in two places—the picker UI, pre-paint bootstrap, and `<meta name="theme-color">` sync all derive from them:
 
-```css
-[data-theme='dracula'] {
-  color-scheme: dark;
-  --bg-primary: #282a36;
-  --accent: #bd93f9;
-}
-```
+1. Define a `[data-theme='<id>']` custom-property block in `src/styles/index.css`.
+2. Add the matching `{ id, name, dot, isDark }` entry to the `themes` array in `src/components/ThemePicker.astro`.
 
-To add one, add a block there and an entry to the `themes` array in
-`src/components/ThemePicker.astro`. Those two places are the entire surface — the picker, the
-`<meta name="theme-color">` sync and the pre-paint script all derive from them.
+### Automation & Deployment
 
-The choice is stored in `localStorage` under `theme`; the value `system` defers to
-`prefers-color-scheme`.
+- **CI (`.github/workflows/ci.yml`):** Runs `npm ci`, `lint`, `format:check`, and `build` on pull requests (`CI / build` is required on `main`).
+- **Deploy (`.github/workflows/deploy.yml`):** Builds with `GITHUB_TOKEN` and publishes `dist/` to GitHub Pages on every push to `main`.
+- **CV Sync:** `public/Mir_Zaheen_Waseet_CV.pdf` is pushed automatically by the [`zaheen4/resume`](https://github.com/zaheen4/resume) release workflow—update the resume upstream rather than editing the PDF here.
+- **Dependabot (`.github/dependabot.yml`):** Opens grouped minor/patch updates for npm and GitHub Actions on the 1st and 15th of each month.
 
-## Accessibility
+<details>
+<summary><strong>Customization Map</strong> — where to edit content and config</summary>
 
-- `prefers-reduced-motion: reduce` cancels every entrance animation and the animated scrolling,
-  and shows the sections immediately.
-- The theme picker is a real listbox: <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Home</kbd>/<kbd>End</kbd>
-  and <kbd>Esc</kbd> all work, and `aria-expanded` tracks the trigger.
-- Focus styles use `:focus-visible`, so pointer users don't get rings they didn't ask for.
-- Sections are labelled by their headings via `aria-labelledby`; decorative graphics are
-  `aria-hidden`.
+| What to Change                   | File                                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------------------- |
+| Hero copy, tagline, CV CTA       | `src/components/Hero.astro`                                                               |
+| Nav links & mobile drawer        | `src/components/Navbar.astro`                                                             |
+| Bio, location badges, avatar     | `src/components/About.astro` & `public/media/*`                                           |
+| Skill chips & row layout         | `src/components/Skills.astro`                                                             |
+| Featured repos & language colors | `src/components/Projects.astro` & `src/data/projects-fallback.json`                       |
+| Contact links & copyable email   | `src/components/Contact.astro`                                                            |
+| SEO meta, OG tags, JSON-LD       | `src/layouts/Layout.astro` & `public/og-image.{svg,png}`                                  |
+| Site URL & base path             | `astro.config.mjs` (plus `/portfolio/` refs in `404.astro`, `Layout.astro`, `robots.txt`) |
 
-## Deployment
-
-- **`ci.yml`** runs on pull requests (and on demand): lint, formatting check, build. Its `build`
-  job is a required status check on `main`.
-- **`deploy.yml`** runs on pushes to `main` (and on demand): builds and publishes `dist/` to
-  GitHub Pages.
-
-Nothing is server-rendered, so there is no runtime to operate.
+</details>
