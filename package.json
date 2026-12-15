@@ -15,7 +15,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@iconify-json/lucide": "^1.2.161",
     "@iconify-json/simple-icons": "^1.2.104",
-    "animejs": "^4.5.0",
+    "animejs": "^5.0.1",
     "astro": "^7.4.13",
     "astro-icon": "^1.2.0"
   },
